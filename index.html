@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compliment Generator · Specific, genuine, never generic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF1EB;
+  --bg-deep:#FCE0D5;
+  --paper:#FFFAF6;
+  --paper-shadow:#F7E5DA;
+  --ink:#3F2A2A;
+  --ink-soft:#7A5454;
+  --ink-faint:#B59999;
+  --gold:#C49A4A;
+  --gold-soft:#E8C887;
+  --pink:#E89BA8;
+  --peach:#F4B89C;
+  --rule:#EFD7CC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(244,184,156,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(232,155,168,0.2) 0%, transparent 60%);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:40px 24px 20px;
+}
+.gold-orn{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+.gold-orn .dot{
+  width:6px;height:6px;
+  background:var(--gold);
+  border-radius:50%;
+  opacity:.7;
+}
+.gold-orn .heart{
+  color:var(--gold);
+  font-size:16px;
+  margin:0 6px;
+  line-height:6px;
+}
+.header h1{
+  font-family:'Pinyon Script',cursive;
+  font-size:88px;
+  line-height:1;
+  color:var(--ink);
+  font-weight:400;
+  margin-bottom:6px;
+}
+@media(max-width:560px){.header h1{font-size:60px}}
+.header h1 .acc{color:var(--pink)}
+.header .deck{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:18px;
+  color:var(--ink-soft);
+  max-width:480px;
+  margin:0 auto;
+  font-weight:400;
+}
+
+/* SHELL */
+.shell{
+  max-width:780px;
+  margin:0 auto;
+  padding:14px 24px 60px;
+}
+
+/* CATEGORY ROW */
+.options-card{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  padding:24px 28px;
+  margin-bottom:20px;
+  border-radius:4px;
+  box-shadow:
+    0 1px 2px rgba(63,42,42,0.06),
+    0 8px 24px rgba(63,42,42,0.08);
+  position:relative;
+}
+.options-card::before{
+  content:"";
+  position:absolute;
+  top:8px;left:8px;right:8px;bottom:8px;
+  border:1px solid rgba(196,154,74,0.2);
+  pointer-events:none;
+  border-radius:2px;
+}
+.options-card .lbl{
+  font-family:'Inter',sans-serif;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  text-align:center;
+  margin-bottom:14px;
+}
+.cat-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  justify-content:center;
+}
+.cat-chip{
+  background:transparent;
+  border:1px solid var(--rule);
+  color:var(--ink-soft);
+  padding:7px 16px;
+  font:inherit;
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;
+  font-style:italic;
+  cursor:pointer;
+  border-radius:30px;
+  letter-spacing:.01em;
+  transition:all .15s;
+}
+.cat-chip:hover{border-color:var(--pink);color:var(--ink)}
+.cat-chip.active{
+  background:var(--pink);
+  color:var(--paper);
+  border-color:var(--pink);
+  font-weight:500;
+  font-style:normal;
+}
+
+/* MODE TOGGLE */
+.mode-row{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px dashed var(--rule);
+}
+.name-input-wrap{
+  display:none;
+  margin-top:10px;
+}
+.name-input-wrap.show{display:block}
+.name-input-wrap input{
+  width:100%;
+  padding:10px 16px;
+  border:1px solid var(--rule);
+  background:var(--paper);
+  font:inherit;
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;
+  font-style:italic;
+  color:var(--ink);
+  border-radius:4px;
+  text-align:center;
+}
+.name-input-wrap input::placeholder{color:var(--ink-faint);font-style:italic}
+.name-input-wrap input:focus{outline:0;border-color:var(--pink)}
+
+.mode-toggle{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+.mode-pill{
+  background:transparent;
+  border:1px solid var(--rule);
+  color:var(--ink-soft);
+  padding:6px 18px;
+  font:inherit;
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;
+  font-style:italic;
+  cursor:pointer;
+  border-radius:30px;
+  transition:all .15s;
+}
+.mode-pill.active{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+  font-style:normal;
+}
+
+/* THE GIFT CARD */
+.giftcard{
+  background:var(--paper);
+  margin:0 auto 22px;
+  max-width:580px;
+  padding:50px 36px 42px;
+  position:relative;
+  border:1px solid var(--rule);
+  border-radius:6px;
+  box-shadow:
+    0 1px 3px rgba(63,42,42,0.08),
+    0 16px 40px rgba(63,42,42,0.12);
+  text-align:center;
+  background-image:
+    radial-gradient(circle at top right, rgba(244,184,156,0.15) 0%, transparent 50%),
+    radial-gradient(circle at bottom left, rgba(232,155,168,0.1) 0%, transparent 50%);
+}
+.giftcard::before, .giftcard::after{
+  content:"";
+  position:absolute;
+  width:24px;height:24px;
+  border:1.5px solid var(--gold);
+}
+.giftcard::before{
+  top:14px;left:14px;
+  border-right:0;border-bottom:0;
+}
+.giftcard::after{
+  bottom:14px;right:14px;
+  border-left:0;border-top:0;
+}
+
+.giftcard.entering{animation:cardSlide 0.5s cubic-bezier(.2,.8,.3,1)}
+@keyframes cardSlide{
+  0%{opacity:0;transform:translateY(20px) scale(0.98)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.giftcard-header{
+  font-family:'Inter',sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+.giftcard-header .heart{
+  color:var(--pink);
+  margin:0 8px;
+}
+
+.giftcard-text{
+  font-family:'Pinyon Script',cursive;
+  font-size:38px;
+  line-height:1.25;
+  color:var(--ink);
+  font-weight:400;
+  word-wrap:break-word;
+  letter-spacing:.005em;
+}
+@media(max-width:560px){.giftcard-text{font-size:28px}}
+.giftcard-text .em{color:var(--pink)}
+
+.giftcard-name{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:18px;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+
+.giftcard-cat{
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+  font-family:'Inter',sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+
+/* ACTIONS */
+.action-row{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.action-btn{
+  background:var(--paper);
+  border:1px solid var(--ink);
+  color:var(--ink);
+  padding:11px 22px;
+  font:inherit;
+  font-family:'Inter',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:30px;
+  transition:all .12s;
+}
+.action-btn:hover{background:var(--ink);color:var(--paper)}
+.action-btn.primary{
+  background:var(--ink);
+  color:var(--paper);
+}
+.action-btn.primary:hover{background:var(--pink);border-color:var(--pink)}
+
+.gen-btn{
+  display:block;
+  margin:0 auto 22px;
+  background:linear-gradient(180deg, #F0A8B5 0%, var(--pink) 100%);
+  color:var(--paper);
+  border:0;
+  padding:14px 38px;
+  font:inherit;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:30px;
+  box-shadow:0 6px 20px rgba(232,155,168,0.4);
+  transition:all .15s;
+}
+.gen-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(232,155,168,0.5);
+}
+.gen-btn:active{transform:translateY(1px)}
+
+footer{
+  text-align:center;
+  margin-top:50px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--ink-faint);
+  letter-spacing:.02em;
+}
+.footer-orn{color:var(--gold);letter-spacing:.5em;font-size:14px}
+
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--ink);
+  color:var(--paper);
+  padding:11px 24px;
+  font-family:'Inter',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  border-radius:30px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s, transform .2s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="gold-orn">
+    <span class="dot"></span><span class="dot"></span><span class="heart">♥</span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <h1>A <span class="acc">compliment</span>, just for you</h1>
+  <p class="deck">Specific. Genuine. Never the kind that could be said to anyone.</p>
+</header>
+
+<div class="shell">
+
+<!-- ============ OPTIONS ============ -->
+<div class="options-card">
+  <div class="lbl">— What kind of compliment —</div>
+  <div class="cat-row" id="catRow">
+    <button class="cat-chip active" data-cat="any">Any kind</button>
+    <button class="cat-chip" data-cat="personality">Personality</button>
+    <button class="cat-chip" data-cat="presence">Presence</button>
+    <button class="cat-chip" data-cat="intelligence">Intelligence</button>
+    <button class="cat-chip" data-cat="appearance">Appearance</button>
+    <button class="cat-chip" data-cat="talent">Talent</button>
+    <button class="cat-chip" data-cat="kindness">Kindness</button>
+  </div>
+
+  <div class="mode-row">
+    <div class="mode-toggle">
+      <button class="mode-pill active" data-mode="self">For myself</button>
+      <button class="mode-pill" data-mode="other">For someone else</button>
+    </div>
+    <div class="name-input-wrap" id="nameInputWrap">
+      <input type="text" id="nameInput" placeholder="Their name (optional)" maxlength="30">
+    </div>
+  </div>
+</div>
+
+<!-- ============ GENERATE ============ -->
+<button class="gen-btn" id="genBtn">Open the card</button>
+
+<!-- ============ GIFT CARD ============ -->
+<div class="giftcard" id="giftcard">
+  <div class="giftcard-header">— for <span class="heart">♥</span> you —</div>
+  <div class="giftcard-name" id="giftcardName"></div>
+  <p class="giftcard-text" id="giftcardText">"Your warmth turns ordinary moments into ones people remember."</p>
+  <div class="giftcard-cat" id="giftcardCat">— personality —</div>
+</div>
+
+<div class="action-row">
+  <button class="action-btn primary" id="rerollBtn">↻ Another one</button>
+  <button class="action-btn" id="copyBtn">⧉ Copy text</button>
+</div>
+
+</div>
+
+<footer>
+  <div class="footer-orn">· · ·</div>
+  <p>Send one to someone today. It costs you nothing and changes someone's hour.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+//============================================================
+// COMPLIMENTS — handcrafted, specific, non-generic
+//============================================================
+const COMPLIMENTS = {
+  personality: [
+    "You have the kind of laugh that makes people want to tell you their secrets.",
+    "You're the friend who remembers what everyone said in the group chat last week.",
+    "You make small kindnesses look like nothing, but they're the whole reason this works.",
+    "You have a way of making people feel like the most interesting person in the room.",
+    "You ask the kind of follow-up questions that prove you were actually listening.",
+    "Your sense of humor finds the funny in things other people would have walked past.",
+    "You have a rare gift for being honest without being cruel.",
+    "You're someone who shows up — and that's rarer than people realize.",
+    "You have the kind of curiosity that makes the people around you smarter.",
+    "You're stubborn about the right things and flexible about the rest.",
+    "You laugh at your own jokes and the world is better for it.",
+    "You disagree with people without making them feel small. That takes real skill.",
+    "You're the person friends call when their day has gone sideways.",
+    "You have an instinct for what's actually going on in a room.",
+    "You hold space for people without trying to fix them.",
+    "You're emotionally generous in a way that costs you something — and you do it anyway.",
+    "Your enthusiasm is contagious in the best possible way.",
+    "You don't perform being interested — you actually are.",
+    "You have a quiet integrity that doesn't need to announce itself.",
+    "You make jokes at exactly the right moment and they always land.",
+    "Your stories have a rhythm to them — people want to keep listening.",
+    "You're someone people feel safe being weird around, and that's a real gift.",
+    "You take other people's wins as seriously as your own.",
+    "You give people the room to change their minds, which is unusual."
+  ],
+  presence: [
+    "You walk into a room and the temperature shifts in a good way.",
+    "When you listen, you really listen — phone down, eyes up.",
+    "You make rooms feel a little softer just by being in them.",
+    "Your presence has this quiet weight to it, like the air feels different.",
+    "When you're around, the conversation goes somewhere it wouldn't have otherwise.",
+    "Being in your company feels like a long exhale.",
+    "You have the kind of energy that makes people relax their shoulders.",
+    "You're a calming presence in chaos and a fun one in calm.",
+    "You make ordinary afternoons feel like something worth remembering.",
+    "Your silence isn't empty — it's the kind people lean toward.",
+    "You're somehow always exactly as much company as the moment needs.",
+    "You light a room without trying to be the center of it.",
+    "You make people feel less alone just by sitting near them.",
+    "There's a steadiness about you that people lean on without realizing.",
+    "You hold attention without demanding it.",
+    "When something matters, you become very still in a way that telegraphs care."
+  ],
+  intelligence: [
+    "Your mind notices the seams in things — the parts other people walk past.",
+    "You ask questions that make conversations smarter.",
+    "You connect ideas that have no business being together, and somehow it works.",
+    "You explain hard things in a way that doesn't make people feel small.",
+    "You change your mind when the evidence does, which is harder than people pretend.",
+    "You hold contradictions without needing to resolve them too quickly.",
+    "You read between lines other people don't notice are there.",
+    "Your curiosity is the productive kind — it leads somewhere.",
+    "You think out loud in a way that pulls other people's thinking with you.",
+    "You catch the implications of an idea three steps before everyone else.",
+    "You're someone who can tell when an argument is actually about something else.",
+    "You don't confuse being smart with being right, which is a sign of being both.",
+    "You ask 'why is that?' instead of just nodding, and it changes the conversation.",
+    "Your skepticism is generous — it's about getting closer to true, not winning.",
+    "You can hold a complicated thought without simplifying it into something dumber."
+  ],
+  appearance: [
+    "You have one of those faces that gets more interesting the longer you look at it.",
+    "Your smile reaches the parts of your face that some people's smiles never do.",
+    "You wear your clothes — they don't wear you.",
+    "There's something about your eyes when you're paying attention. People notice.",
+    "You move through the world like you're comfortable in your own skin.",
+    "Your laugh-lines are doing exactly what laugh-lines are supposed to do.",
+    "You have a face people want to draw.",
+    "You have the kind of voice people would listen to read anything.",
+    "Your hands tell a story when you talk and people watch them.",
+    "There's a softness around your eyes when you're really listening to someone.",
+    "Whatever it is you do with your hair today — it works.",
+    "You have the kind of presence that doesn't depend on what you're wearing.",
+    "Your style isn't loud, but it's deeply you, and people clock it.",
+    "You're beautiful in an unstaged way, which is the most beautiful kind."
+  ],
+  talent: [
+    "You make hard things look like they shouldn't have been hard.",
+    "You're better than you think you are at the thing you keep saying you're not great at.",
+    "Your craft has fingerprints — anyone could tell it's yours.",
+    "You have a rare combination of taste and follow-through.",
+    "You finish things, and that's a superpower most people don't have.",
+    "You give attention to details that nobody else would have caught.",
+    "You're the rare kind of skilled who is also generous with what you know.",
+    "You make everyone you collaborate with a little better.",
+    "You have a sense of timing that can't be taught.",
+    "Your work has a voice. Most people's work doesn't.",
+    "You're the kind of person who stays curious even after getting good.",
+    "You're better at this than people who do it for a living.",
+    "You have the kind of instincts other people will spend years trying to develop.",
+    "You can be precise without being precious about it."
+  ],
+  kindness: [
+    "You're kind in the unglamorous, hard moments — the ones nobody applauds.",
+    "You take care of people without making them feel taken care of.",
+    "Your kindness has teeth — it's not a softness, it's a stance.",
+    "You remember people's small worries and ask about them later.",
+    "You give people grace in moments when grace would be easy to withhold.",
+    "You apologize without making it about your guilt.",
+    "You're patient in a way that most people only pretend to be.",
+    "You hold space for people having a worse day than you and never make it weird.",
+    "You're the friend who notices when someone goes quiet at a party.",
+    "You're generous without keeping a tally.",
+    "You make room for other people's joy, even when yours is harder to come by.",
+    "You're kind to service workers, which says everything.",
+    "You remember birthdays of people who don't expect you to.",
+    "You correct people gently and people thank you for it later."
+  ]
+};
+
+//============================================================
+// STATE
+//============================================================
+let activeCat = 'any';
+let activeMode = 'self';
+let lastCompliment = null;
+const recentlyShown = [];
+
+//============================================================
+// EVENT WIRING
+//============================================================
+document.querySelectorAll('#catRow .cat-chip').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    activeCat = c.dataset.cat;
+    document.querySelectorAll('#catRow .cat-chip').forEach(x=>x.classList.toggle('active', x===c));
+    generate();
+  });
+});
+
+document.querySelectorAll('.mode-pill').forEach(m=>{
+  m.addEventListener('click', ()=>{
+    activeMode = m.dataset.mode;
+    document.querySelectorAll('.mode-pill').forEach(x=>x.classList.toggle('active', x===m));
+    document.getElementById('nameInputWrap').classList.toggle('show', activeMode === 'other');
+    generate();
+  });
+});
+
+document.getElementById('nameInput').addEventListener('input', ()=>{
+  // Just re-render the name display
+  if(lastCompliment) renderCompliment(lastCompliment);
+});
+
+document.getElementById('genBtn').addEventListener('click', generate);
+document.getElementById('rerollBtn').addEventListener('click', generate);
+
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  if(!lastCompliment) return;
+  const name = activeMode === 'other' ? document.getElementById('nameInput').value.trim() : '';
+  const text = name ? `${name} — ${lastCompliment.text}` : lastCompliment.text;
+  navigator.clipboard.writeText(text).then(()=>showToast('Copied'));
+});
+
+//============================================================
+// GENERATE
+//============================================================
+function generate(){
+  let pool = [];
+  let categoryUsed = activeCat;
+
+  if(activeCat === 'any'){
+    // Build pool from all categories with their category attached
+    Object.entries(COMPLIMENTS).forEach(([cat, list])=>{
+      list.forEach(text=>pool.push({text, cat}));
+    });
+    pool.sort(()=>Math.random()-0.5);
+  } else {
+    pool = (COMPLIMENTS[activeCat] || []).map(text=>({text, cat: activeCat}));
+  }
+
+  if(pool.length === 0) return;
+
+  // Avoid recently shown
+  let candidates = pool.filter(p=>!recentlyShown.includes(p.text));
+  if(candidates.length === 0){
+    recentlyShown.length = 0;
+    candidates = pool;
+  }
+  const pick = candidates[Math.floor(Math.random()*candidates.length)];
+  recentlyShown.push(pick.text);
+  if(recentlyShown.length > 12) recentlyShown.shift();
+
+  lastCompliment = pick;
+  renderCompliment(pick);
+}
+
+function renderCompliment(c){
+  const card = document.getElementById('giftcard');
+  card.classList.remove('entering');
+  void card.offsetWidth;
+  card.classList.add('entering');
+
+  // Header text changes based on mode
+  const header = card.querySelector('.giftcard-header');
+  if(activeMode === 'other'){
+    header.innerHTML = '— a thought, gifted to you —';
+  } else {
+    header.innerHTML = '— for <span class="heart">♥</span> you —';
+  }
+
+  // Name display
+  const nameEl = document.getElementById('giftcardName');
+  if(activeMode === 'other'){
+    const name = document.getElementById('nameInput').value.trim();
+    nameEl.textContent = name ? `Dear ${name},` : '';
+    nameEl.style.display = name ? '' : 'none';
+  } else {
+    nameEl.style.display = 'none';
+  }
+
+  document.getElementById('giftcardText').textContent = '"' + c.text + '"';
+  const labels = {
+    personality: 'personality', presence: 'presence', intelligence: 'intelligence',
+    appearance: 'appearance', talent: 'talent', kindness: 'kindness'
+  };
+  document.getElementById('giftcardCat').textContent = '— ' + (labels[c.cat] || c.cat) + ' —';
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1400);
+}
+
+//============================================================
+// INIT
+//============================================================
+generate();
+
+document.addEventListener('keydown', e=>{
+  if(e.code === 'Space' && e.target.tagName !== 'INPUT'){
+    e.preventDefault();
+    generate();
+  }
+});
+</script>
+</body>
+</html>
